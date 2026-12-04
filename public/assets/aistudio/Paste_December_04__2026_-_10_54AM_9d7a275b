@@ -1,0 +1,1229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pravjot Singh Deol — Entrepreneur &amp; Business Coach</title>
+<meta name="description" content="I'm Pravjot Singh Deol (@ekpravjot), an entrepreneur, business coach, leadership consultant, and digital growth mentor based in Rotorua, New Zealand. Building Skills. Empowering People. Creating Opportunities." />
+<meta property="og:title" content="Pravjot Singh Deol — Entrepreneur &amp; Business Coach" />
+<meta property="og:description" content="I'm Pravjot Singh Deol (@ekpravjot), an entrepreneur, business coach, leadership consultant, and digital growth mentor. Building Skills. Empowering People. Creating Opportunities." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap"
+rel="stylesheet"
+/>
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
+=================
+@import "tailwindcss";
+@layer base {
+*,
+*::before,
+*::after {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+html {
+scroll-behavior: smooth;
+background-color: #0C0C0C;
+font-family: 'Kanit', sans-serif;
+color: #D7E2EA;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+body,
+#root {
+background-color: #0C0C0C;
+font-family: 'Kanit', sans-serif;
+min-height: 100vh;
+}
+}
+.hero-heading {
+background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+============
+export interface ServiceItem {
+number: string;
+name: string;
+description: string;
+}
+export interface ProjectItem {
+id: string;
+number: string;
+category: string;
+title: string;
+summary: string;
+deliverables: string[];
+previewLabels: [string, string, string];
+col1Images: [string, string];
+col2Image: string;
+}
+export const BRAND_IDENTITY = {
+fullName: 'Pravjot Singh Deol',
+handle: '@ekpravjot',
+roles:
+'Entrepreneur | Business Coach | Leadership Consultant | Digital Growth Mentor | Content Creator',
+location: 'Rotorua, Bay of Plenty, New Zealand.',
+tagline: 'Building Skills. Empowering People. Creating Opportunities.',
+socials: [
+{ platform: 'Instagram', value: '@ekpravjot' },
+{ platform: 'YouTube', value: 'ekpravjot' },
+{ platform: 'LinkedIn', value: 'Pravjot Singh Deol' },
+{ platform: 'Linktree', value: 'Official Linktree Profile' },
+],
+};
+export const HERO_PORTRAIT_URL =
+'https://up26.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-03-at-11.14.26-PM_bg-removed.png';
+export const ABOUT_DECOR_IMAGES = {
+moon: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/moon_icon.11395d36.png',
+objectBottomLeft:
+'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/p59_1.4659672e.png',
+lego: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/lego_icon-1.703bb594.png',
+groupBottomRight:
+'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png',
+};
+export const MARQUEE_IMAGES: string[] = [
+'https://motionsites.ai/assets/hero-space-voyage-preview-eECLH3Yc.gif',
+'https://motionsites.ai/assets/hero-codenest-preview-Cgppc2qV.gif',
+'https://motionsites.ai/assets/hero-vex-ventures-preview-BczMFIiw.gif',
+'https://motionsites.ai/assets/hero-stellar-ai-v2-preview-DjvxjG3C.gif',
+'https://motionsites.ai/assets/hero-asme-preview-B_nGDnTP.gif',
+'https://motionsites.ai/assets/hero-transform-data-preview-Cx5OU29N.gif',
+'https://motionsites.ai/assets/hero-vitara-preview-Cjz2QYyU.gif',
+'https://motionsites.ai/assets/hero-terra-preview-BFjrCr7T.gif',
+'https://motionsites.ai/assets/hero-skyelite-preview-DHaZIgUv.gif',
+'https://motionsites.ai/assets/hero-aethera-preview-DknSlcTa.gif',
+'https://motionsites.ai/assets/hero-designpro-preview-D8c5_een.gif',
+'https://motionsites.ai/assets/hero-stellar-ai-preview-D3HL6bw1.gif',
+'https://motionsites.ai/assets/hero-xportfolio-preview-D4A8maiC.gif',
+'https://motionsites.ai/assets/hero-orbit-web3-preview-BXt4OttD.gif',
+'https://motionsites.ai/assets/hero-nexora-preview-cx5HmUgo.gif',
+'https://motionsites.ai/assets/hero-evr-ventures-preview-DZxeVFEX.gif',
+'https://motionsites.ai/assets/hero-planet-orbit-preview-DWAP8Z1P.gif',
+'https://motionsites.ai/assets/hero-new-era-preview-CocuDUm9.gif',
+'https://motionsites.ai/assets/hero-wealth-preview-B70idl_u.gif',
+'https://motionsites.ai/assets/hero-luminex-preview-CxOP7ce6.gif',
+'https://motionsites.ai/assets/hero-celestia-preview-0yO3jXO8.gif',
+];
+export const MARQUEE_ROW_1_LABELS: string[] = [
+'Entrepreneurial Journey',
+'Business Mindset',
+'Digital Entrepreneurship',
+'Business Growth',
+'Leadership & Vision',
+'Personal Development',
+'High-Income Skills',
+'Mentorship & Training',
+'Team Building',
+'Digital Opportunities',
+'My Vision & Mission',
+];
+export const MARQUEE_ROW_2_LABELS: string[] = [
+'Business Development',
+'Leadership Consulting',
+'Personal Branding',
+'Digital Skills',
+'Entrepreneurial Mindset',
+'Professional Growth',
+'Communication Skills',
+'Team Mentorship',
+'Work From Home Insights',
+'Future Opportunities',
+];
+export const SERVICES_LIST: ServiceItem[] = [
+{
+number: '01',
+name: 'Business Mentorship',
+description:
+'Helping aspiring entrepreneurs understand business fundamentals, develop a growth mindset, explore opportunities, and take meaningful steps toward their business goals.',
+},
+{
+number: '02',
+name: 'High-Income Skills Development',
+description:
+'Encouraging individuals to learn valuable digital and professional skills, improve their capabilities, and explore new career and business opportunities.',
+},
+{
+number: '03',
+name: 'Leadership & Team Development',
+description:
+'Promoting leadership qualities, communication skills, teamwork, and the ability to motivate and support people toward shared goals.',
+},
+{
+number: '04',
+name: 'Personal Branding & Digital Growth',
+description:
+'Sharing knowledge about building a professional online presence, developing a personal brand, and creating valuable digital content.',
+},
+{
+number: '05',
+name: 'Personal Development & Mentorship',
+description:
+'Helping individuals strengthen their mindset, develop confidence, improve communication, and build habits that support long-term personal and professional growth.',
+},
+];
+export const PROJECTS_LIST: ProjectItem[] = [
+{
+id: 'entrepreneurial-journey',
+number: '01',
+category: 'Personal Project',
+title: 'My Entrepreneurial Journey',
+summary:
+'A look into my entrepreneurial journey, business experiences, personal development, and the lessons that continue to shape my vision.',
+deliverables: ['Entrepreneurship', 'Business Mindset', 'Personal Growth'],
+previewLabels: [
+'Entrepreneurial Journey Preview 1',
+'Entrepreneurial Journey Preview 2',
+'Entrepreneurial Journey Main Showcase',
+],
+col1Images: [
+'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055344_5eff02e0-87a5-41ce-b64f-eb08da8f33db.png&w=1280&q=85',
+'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055431_11d841fd-8b41-46a5-82e4-b04f2407a7d8.png&w=1280&q=85',
+],
+col2Image:
+'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055451_e317bf2d-28d4-48cc-86b0-6f72f25b6327.png&w=1280&q=85',
+},
+{
+id: 'mentorship-and-training',
+number: '02',
+category: 'Personal Project',
+title: 'Mentorship & Training',
+summary:
+'Showcasing my passion for mentoring, training, and helping individuals develop valuable skills, confidence, and a growth-oriented mindset.',
+deliverables: ['High-Income Skills', 'Leadership Training', 'Team Mentorship'],
+previewLabels: [
+'Mentorship Preview 1',
+'Training Preview 2',
+'Mentorship Main Showcase',
+],
+col1Images: [
+'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png&w=1280&q=85',
+'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055723_5ceda0b8-d9c2-4665-b2e3-83ba19ba76d1.png&w=1280&q=85',
+],
+col2Image:
+'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055753_adc5dcbd-a8e6-49c0-b43a-9b030d835cea.png&w=1280&q=85',
+},
+{
+id: 'digital-growth-and-content',
+number: '03',
+category: 'Personal Brand',
+title: 'Digital Growth & Content',
+summary:
+'My digital presence, content creation journey, and insights around entrepreneurship, leadership, business development, and personal growth.',
+deliverables: ['Personal Branding', 'Content Creation', 'Digital Growth'],
+previewLabels: [
+'Digital Content Preview 1',
+'Personal Brand Preview 2',
+'Digital Growth Main Showcase',
+],
+col1Images: [
+'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055759_963cfb0b-4bd1-4b0f-9d0a-09bd6cf95b2f.png&w=1280&q=85',
+'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_060108_438f781a-9846-4dcc-89ab-c4e6cb830f5b.png&w=1280&q=85',
+],
+col2Image:
+'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055818_9d062121-ad7e-46b9-999a-1a6a692ef1ee.png&w=1280&q=85',
+},
+];
+===========
+import { useState } from 'react';
+import { AboutSection } from './components/AboutSection';
+import { ContactModal } from './components/ContactModal';
+import { HeroSection } from './components/HeroSection';
+import { MarqueeSection } from './components/MarqueeSection';
+import { ProjectModal } from './components/ProjectModal';
+import { ProjectsSection } from './components/ProjectsSection';
+import { ServicesSection } from './components/ServicesSection';
+import { BRAND_IDENTITY, type ProjectItem } from './data/portfolioData';
+export default function App() {
+const [isContactOpen, setIsContactOpen] = useState(false);
+const [selectedService, setSelectedService] = useState<string>('');
+const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+const openContact = (service = '') => {
+setSelectedService(service);
+setIsContactOpen(true);
+};
+return (
+<div
+className="min-h-screen w-full bg-[#0C0C0C] text-[#D7E2EA]"
+style={{ overflowX: 'clip' }}
+>
+<main>
+<HeroSection onOpenContact={() => openContact()} />
+<MarqueeSection />
+<AboutSection onOpenContact={() => openContact()} />
+<ServicesSection onSelectService={(serviceName) => openContact(serviceName)} />
+<ProjectsSection onSelectProject={(project) => setActiveProject(project)} />
+</main>
+Code
+<footer className="w-full bg-[#0C0C0C] border-t border-[#D7E2EA]/10 px-6 md:px-10 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm uppercase tracking-wider text-[#D7E2EA]/60">
+    <div className="flex flex-col gap-1 text-center sm:text-left">
+      <span>&copy; 2026 Pravjot Singh Deol &mdash; Entrepreneur &amp; Business Coach</span>
+      <span className="text-[11px] sm:text-xs text-[#D7E2EA]/45">
+        {BRAND_IDENTITY.tagline}
+      </span>
+    </div>
+
+    <div className="flex items-center gap-6">
+      <a href="#about" className="hover:text-[#D7E2EA] transition-colors whitespace-nowrap">
+        About
+      </a>
+      <a href="#services" className="hover:text-[#D7E2EA] transition-colors whitespace-nowrap">
+        Services
+      </a>
+      <a href="#projects" className="hover:text-[#D7E2EA] transition-colors whitespace-nowrap">
+        Projects
+      </a>
+      <button
+        type="button"
+        onClick={() => openContact()}
+        className="hover:text-[#D7E2EA] transition-colors uppercase cursor-pointer whitespace-nowrap"
+      >
+        Contact
+      </button>
+    </div>
+  </footer>
+
+  <ContactModal
+    isOpen={isContactOpen}
+    initialService={selectedService}
+    onClose={() => setIsContactOpen(false)}
+  />
+
+  <ProjectModal
+    project={activeProject}
+    onClose={() => setActiveProject(null)}
+    onBookSimilar={() => {
+      setActiveProject(null);
+      openContact('Business Mentorship');
+    }}
+  />
+</div>
+);
+}
+========
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+interface MagnetProps {
+children: ReactNode;
+padding?: number;
+strength?: number;
+activeTransition?: string;
+inactiveTransition?: string;
+disabled?: boolean;
+className?: string;
+style?: CSSProperties;
+}
+export function Magnet({
+children,
+padding = 100,
+strength = 2,
+activeTransition = 'transform 0.3s ease-out',
+inactiveTransition = 'transform 0.6s ease-in-out',
+disabled = false,
+className = '',
+style,
+}: MagnetProps) {
+const magnetRef = useRef<HTMLDivElement>(null);
+const [isActive, setIsActive] = useState(false);
+const [position, setPosition] = useState({ x: 0, y: 0 });
+useEffect(() => {
+if (disabled) {
+setPosition({ x: 0, y: 0 });
+setIsActive(false);
+return;
+}
+Code
+const prefersReducedMotion =
+  typeof window !== 'undefined' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (prefersReducedMotion) {
+  return;
+}
+
+const handleMouseMove = (e: MouseEvent) => {
+  const node = magnetRef.current;
+  if (!node) return;
+
+  const { left, top, width, height } = node.getBoundingClientRect();
+  const centerX = left + width / 2;
+  const centerY = top + height / 2;
+
+  const distX = Math.abs(centerX - e.clientX);
+  const distY = Math.abs(centerY - e.clientY);
+
+  if (distX < width / 2 + padding && distY < height / 2 + padding) {
+    setIsActive(true);
+    const offsetX = (e.clientX - centerX) / strength;
+    const offsetY = (e.clientY - centerY) / strength;
+    setPosition({ x: offsetX, y: offsetY });
+  } else {
+    setIsActive(false);
+    setPosition({ x: 0, y: 0 });
+  }
+};
+
+const handleMouseLeave = () => {
+  setIsActive(false);
+  setPosition({ x: 0, y: 0 });
+};
+
+window.addEventListener('mousemove', handleMouseMove, { passive: true });
+document.addEventListener('mouseleave', handleMouseLeave);
+
+return () => {
+  window.removeEventListener('mousemove', handleMouseMove);
+  document.removeEventListener('mouseleave', handleMouseLeave);
+};
+}, [padding, strength, disabled]);
+return (
+<div ref={magnetRef} className={inline-block ${className}} style={style}>
+<div
+style={{
+transform: translate3d(${position.x}px, ${position.y}px, 0),
+transition: isActive ? activeTransition : inactiveTransition,
+willChange: 'transform',
+}}
+>
+{children}
+</div>
+</div>
+);
+}
+=======
+import type { ButtonHTMLAttributes } from 'react';
+interface ContactButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+label?: string;
+}
+export function ContactButton({
+label = "Let's Connect",
+className = '',
+style,
+type = 'button',
+...props
+}: ContactButtonProps) {
+return (
+<button
+type={type}
+className={rounded-full text-white font-medium uppercase tracking-widest px-8 py-3 sm:px-10 sm:py-3.5 md:px-12 md:py-4 text-xs sm:text-sm md:text-base whitespace-nowrap shrink-0 cursor-pointer transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4 ${className}}
+style={{
+background:
+'linear-gradient(123deg, #18011F 7%, #B600A8 37%, #7621B0 72%, #BE4C00 100%)',
+boxShadow:
+'0px 4px 4px rgba(181, 1, 167, 0.25), 4px 4px 12px #7721B1 inset',
+outline: '2px solid #FFFFFF',
+outlineOffset: '-3px',
+...style,
+}}
+{...props}
+>
+{label}
+</button>
+);
+}
+===
+import { HERO_PORTRAIT_URL } from '../data/portfolioData';
+import { ContactButton } from './ContactButton';
+import { FadeIn } from './FadeIn';
+import { ImageWithFallback } from './ImageWithFallback';
+import { Magnet } from './Magnet';
+interface HeroSectionProps {
+onOpenContact: () => void;
+}
+export function HeroSection({ onOpenContact }: HeroSectionProps) {
+const scrollToSection = (id: string) => {
+const el = document.getElementById(id);
+if (el) {
+el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+};
+return (
+<section
+className="relative h-screen w-full flex flex-col justify-between bg-[#0C0C0C]"
+style={{ overflowX: 'clip' }}
+>
+<div className="w-full">
+<FadeIn delay={0} y={-20} as="header">
+<nav
+aria-label="Primary Navigation"
+className="w-full flex items-center justify-between px-6 md:px-10 pt-6 md:pt-8"
+>
+<a
+href="#about"
+onClick={(e) => {
+e.preventDefault();
+scrollToSection('about');
+}}
+className="text-[#D7E2EA] font-medium uppercase tracking-wider text-sm md:text-lg lg:text-[1.4rem] whitespace-nowrap shrink-0 hover:opacity-70 transition-opacity duration-200 focus-visible:outline-2 focus-visible:outline-[#D7E2EA] focus-visible:outline-offset-4"
+>
+About
+</a>
+<a
+href="#services"
+onClick={(e) => {
+e.preventDefault();
+scrollToSection('services');
+}}
+className="text-[#D7E2EA] font-medium uppercase tracking-wider text-sm md:text-lg lg:text-[1.4rem] whitespace-nowrap shrink-0 hover:opacity-70 transition-opacity duration-200 focus-visible:outline-2 focus-visible:outline-[#D7E2EA] focus-visible:outline-offset-4"
+>
+Services
+</a>
+<a
+href="#projects"
+onClick={(e) => {
+e.preventDefault();
+scrollToSection('projects');
+}}
+className="text-[#D7E2EA] font-medium uppercase tracking-wider text-sm md:text-lg lg:text-[1.4rem] whitespace-nowrap shrink-0 hover:opacity-70 transition-opacity duration-200 focus-visible:outline-2 focus-visible:outline-[#D7E2EA] focus-visible:outline-offset-4"
+>
+Projects
+</a>
+<button
+type="button"
+onClick={onOpenContact}
+className="text-[#D7E2EA] font-medium uppercase tracking-wider text-sm md:text-lg lg:text-[1.4rem] whitespace-nowrap shrink-0 hover:opacity-70 transition-opacity duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D7E2EA] focus-visible:outline-offset-4"
+>
+Contact
+</button>
+</nav>
+</FadeIn>
+Code
+<div className="overflow-hidden w-full px-2 sm:px-4">
+      <FadeIn delay={0.15} y={40}>
+        <h1 className="hero-heading font-black uppercase tracking-tight leading-none whitespace-nowrap w-full text-center text-[14vw] sm:text-[15vw] md:text-[16vw] lg:text-[17.5vw] mt-6 sm:mt-4 md:-mt-5 select-none">
+          ekPravjot
+        </h1>
+      </FadeIn>
+    </div>
+  </div>
+
+  <div className="absolute left-1/2 -translate-x-1/2 z-10 top-1/2 -translate-y-1/2 sm:top-auto sm:translate-y-0 sm:bottom-0 w-[280px] sm:w-[360px] md:w-[440px] lg:w-[520px] pointer-events-auto">
+    <FadeIn delay={0.6} y={30}>
+      <Magnet
+        padding={150}
+        strength={3}
+        activeTransition="transform 0.3s ease-out"
+        inactiveTransition="transform 0.6s ease-in-out"
+        className="w-full"
+      >
+        <ImageWithFallback
+          src={HERO_PORTRAIT_URL}
+          alt="Pravjot Singh Deol -- Entrepreneur & Business Coach portrait"
+          fallbackLabel="Pravjot Singh Deol"
+          className="w-full h-auto object-contain select-none drop-shadow-[0_24px_48px_rgba(0,0,0,0.65)]"
+        />
+      </Magnet>
+    </FadeIn>
+  </div>
+
+  <div className="relative z-20 w-full flex justify-between items-end px-6 md:px-10 pb-7 sm:pb-8 md:pb-10">
+    <FadeIn delay={0.35} y={20}>
+      <p
+        className="text-[#D7E2EA] font-light uppercase tracking-wide leading-snug max-w-[160px] sm:max-w-[220px] md:max-w-[260px]"
+        style={{ fontSize: 'clamp(0.75rem, 1.4vw, 1.5rem)' }}
+      >
+        An Entrepreneur Driven by Building Businesses, Empowering People &amp; Creating
+        Opportunities.
+      </p>
+    </FadeIn>
+
+    <FadeIn delay={0.5} y={20}>
+      <ContactButton label="Let's Connect" onClick={onOpenContact} />
+    </FadeIn>
+  </div>
+</section>
+);
+}
+====
+import { useEffect, useRef, useState } from 'react';
+import {
+MARQUEE_IMAGES,
+MARQUEE_ROW_1_LABELS,
+MARQUEE_ROW_2_LABELS,
+} from '../data/portfolioData';
+import { ImageWithFallback } from './ImageWithFallback';
+const ROW_1_BASE = MARQUEE_IMAGES.slice(0, 11);
+const ROW_2_BASE = MARQUEE_IMAGES.slice(11);
+const ROW_1_ITEMS = [...ROW_1_BASE, ...ROW_1_BASE, ...ROW_1_BASE];
+const ROW_2_ITEMS = [...ROW_2_BASE, ...ROW_2_BASE, ...ROW_2_BASE];
+export function MarqueeSection() {
+const sectionRef = useRef<HTMLElement>(null);
+const [offset, setOffset] = useState(0);
+useEffect(() => {
+const prefersReducedMotion =
+typeof window !== 'undefined' &&
+window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+Code
+if (prefersReducedMotion) {
+  return;
+}
+
+let rafId = 0;
+
+const updateOffset = () => {
+  const node = sectionRef.current;
+  if (!node) return;
+  const rect = node.getBoundingClientRect();
+  const sectionTop = rect.top + window.scrollY;
+  const calculated = (window.scrollY - sectionTop + window.innerHeight) * 0.3;
+  setOffset(calculated);
+};
+
+const handleScroll = () => {
+  if (rafId) {
+    cancelAnimationFrame(rafId);
+  }
+  rafId = requestAnimationFrame(updateOffset);
+};
+
+updateOffset();
+window.addEventListener('scroll', handleScroll, { passive: true });
+window.addEventListener('resize', handleScroll, { passive: true });
+
+return () => {
+  if (rafId) {
+    cancelAnimationFrame(rafId);
+  }
+  window.removeEventListener('scroll', handleScroll);
+  window.removeEventListener('resize', handleScroll);
+};
+}, []);
+return (
+<section
+ref={sectionRef}
+aria-label="Entrepreneurship and Mentorship Showcase Marquee"
+className="w-full bg-[#0C0C0C] pt-24 sm:pt-32 md:pt-40 pb-10 overflow-hidden"
+>
+<div className="flex flex-col gap-3">
+<div
+className="flex gap-3 -ml-[2600px]"
+style={{
+transform: translate3d(${offset - 200}px, 0, 0),
+willChange: 'transform',
+}}
+>
+{ROW_1_ITEMS.map((src, idx) => {
+const label = MARQUEE_ROW_1_LABELS[idx % ROW_1_BASE.length];
+return (
+<div
+key={row1-${idx}}
+className="w-[420px] h-[270px] shrink-0 rounded-2xl overflow-hidden bg-[#141518]"
+>
+<ImageWithFallback
+src={src}
+alt={label}
+loading="lazy"
+fallbackLabel={label}
+className="w-[420px] h-[270px] rounded-2xl object-cover block"
+/>
+</div>
+);
+})}
+</div>
+Code
+<div
+      className="flex gap-3 -ml-[1800px]"
+      style={{
+        transform: `translate3d(${-(offset - 200)}px, 0, 0)`,
+        willChange: 'transform',
+      }}
+    >
+      {ROW_2_ITEMS.map((src, idx) => {
+        const label = MARQUEE_ROW_2_LABELS[idx % ROW_2_BASE.length];
+        return (
+          <div
+            key={`row2-${idx}`}
+            className="w-[420px] h-[270px] shrink-0 rounded-2xl overflow-hidden bg-[#141518]"
+          >
+            <ImageWithFallback
+              src={src}
+              alt={label}
+              loading="lazy"
+              fallbackLabel={label}
+              className="w-[420px] h-[270px] rounded-2xl object-cover block"
+            />
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+);
+}
+=====
+import { ABOUT_DECOR_IMAGES } from '../data/portfolioData';
+import { AnimatedText } from './AnimatedText';
+import { ContactButton } from './ContactButton';
+import { FadeIn } from './FadeIn';
+import { ImageWithFallback } from './ImageWithFallback';
+interface AboutSectionProps {
+onOpenContact: () => void;
+}
+const ABOUT_COPY = `I'm Pravjot Singh Deol, an entrepreneur, business coach, and digital growth enthusiast passionate about helping people discover their potential and create meaningful opportunities.
+My journey revolves around entrepreneurship, leadership, personal development, and digital business. I believe that learning valuable skills, maintaining the right mindset, and receiving proper guidance can make a significant difference in someone's professional journey.
+Through my content, mentorship, and training initiatives, I aim to help individuals develop high-income skills, improve their communication, build confidence, and explore opportunities in the digital world.
+With a strong interest in business development and leadership, my vision is to continuously learn, grow, and empower others to achieve their goals.
+Let's connect, share ideas, and grow together!`;
+export function AboutSection({ onOpenContact }: AboutSectionProps) {
+return (
+<section
+id="about"
+className="relative min-h-screen w-full flex flex-col items-center justify-center bg-[#0C0C0C] px-5 sm:px-8 md:px-10 py-20 overflow-hidden"
+>
+<FadeIn
+delay={0.1}
+x={-80}
+y={0}
+duration={0.9}
+className="pointer-events-none select-none absolute top-[4%] left-[1%] sm:left-[2%] md:left-[4%] w-[120px] sm:w-[160px] md:w-[210px] z-0"
+>
+<ImageWithFallback
+src={ABOUT_DECOR_IMAGES.moon}
+alt="Vision and Growth Accent"
+fallbackLabel="Vision Accent"
+className="w-full h-auto object-contain"
+/>
+</FadeIn>
+Code
+<FadeIn
+    delay={0.25}
+    x={-80}
+    y={0}
+    duration={0.9}
+    className="pointer-events-none select-none absolute bottom-[8%] left-[3%] sm:left-[6%] md:left-[10%] w-[100px] sm:w-[140px] md:w-[180px] z-0"
+  >
+    <ImageWithFallback
+      src={ABOUT_DECOR_IMAGES.objectBottomLeft}
+      alt="Entrepreneurial Mindset Accent"
+      fallbackLabel="Mindset Accent"
+      className="w-full h-auto object-contain"
+    />
+  </FadeIn>
+
+  <FadeIn
+    delay={0.15}
+    x={80}
+    y={0}
+    duration={0.9}
+    className="pointer-events-none select-none absolute top-[4%] right-[1%] sm:right-[2%] md:right-[4%] w-[120px] sm:w-[160px] md:w-[210px] z-0"
+  >
+    <ImageWithFallback
+      src={ABOUT_DECOR_IMAGES.lego}
+      alt="Skill Building Accent"
+      fallbackLabel="Skills Accent"
+      className="w-full h-auto object-contain"
+    />
+  </FadeIn>
+
+  <FadeIn
+    delay={0.3}
+    x={80}
+    y={0}
+    duration={0.9}
+    className="pointer-events-none select-none absolute bottom-[8%] right-[3%] sm:right-[6%] md:right-[10%] w-[130px] sm:w-[170px] md:w-[220px] z-0"
+  >
+    <ImageWithFallback
+      src={ABOUT_DECOR_IMAGES.groupBottomRight}
+      alt="Community and Mentorship Accent"
+      fallbackLabel="Mentorship Accent"
+      className="w-full h-auto object-contain"
+    />
+  </FadeIn>
+
+  <div className="relative z-10 flex flex-col items-center gap-16 sm:gap-20 md:gap-24">
+    <div className="flex flex-col items-center gap-10 sm:gap-14 md:gap-16">
+      <FadeIn delay={0} y={40}>
+        <h2
+          className="hero-heading font-black uppercase leading-none tracking-tight text-center"
+          style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}
+        >
+          About me
+        </h2>
+      </FadeIn>
+
+      <AnimatedText
+        text={ABOUT_COPY}
+        className="text-[#D7E2EA] font-medium text-center leading-relaxed max-w-[560px]"
+        style={{ fontSize: 'clamp(1rem, 2vw, 1.35rem)' }}
+      />
+    </div>
+
+    <FadeIn delay={0.15} y={20}>
+      <ContactButton label="Let's Connect" onClick={onOpenContact} />
+    </FadeIn>
+  </div>
+</section>
+);
+}
+=====
+import { useRef } from 'react';
+import { motion, useScroll, useTransform, type MotionValue } from 'motion/react';
+import { PROJECTS_LIST, type ProjectItem } from '../data/portfolioData';
+import { FadeIn } from './FadeIn';
+import { ImageWithFallback } from './ImageWithFallback';
+import { LiveProjectButton } from './LiveProjectButton';
+interface ProjectCardProps {
+project: ProjectItem;
+index: number;
+totalCards: number;
+progress: MotionValue<number>;
+onSelectProject: (project: ProjectItem) => void;
+}
+function ProjectCard({
+project,
+index,
+totalCards,
+progress,
+onSelectProject,
+}: ProjectCardProps) {
+const targetScale = 1 - (totalCards - 1 - index) * 0.03;
+const rangeStart = index / totalCards;
+const scale = useTransform(progress, [rangeStart, 1], [1, targetScale]);
+return (
+<div className="h-[85vh] flex items-start justify-center sticky top-24 md:top-32">
+<motion.article
+style={{
+scale,
+top: ${index * 28}px,
+willChange: 'transform',
+}}
+className="relative w-full max-w-6xl rounded-[40px] sm:rounded-[50px] md:rounded-[60px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 sm:p-6 md:p-8 shadow-[0_24px_80px_rgba(0,0,0,0.85)]"
+>
+<div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 pb-4 sm:pb-6 md:pb-8">
+<div className="flex items-center gap-4 sm:gap-8 md:gap-10 min-w-0">
+<span
+className="font-black tabular-nums leading-[0.85] text-[#D7E2EA] shrink-0 select-none"
+style={{ fontSize: 'clamp(3rem, 10vw, 140px)' }}
+>
+{project.number}
+</span>
+Code
+<div className="flex flex-col gap-1 min-w-0">
+          <span className="text-xs sm:text-sm uppercase tracking-widest text-[#D7E2EA]/60 font-light">
+            {project.category}
+          </span>
+          <h3 className="text-lg sm:text-2xl md:text-4xl font-medium uppercase tracking-tight text-[#D7E2EA] truncate">
+            {project.title}
+          </h3>
+        </div>
+      </div>
+
+      <LiveProjectButton onClick={() => onSelectProject(project)} />
+    </div>
+
+    <div className="grid grid-cols-1 md:grid-cols-10 gap-3 sm:gap-4 items-stretch">
+      <div className="md:col-span-4 flex flex-col gap-3 sm:gap-4">
+        <div
+          className="w-full rounded-[40px] sm:rounded-[50px] md:rounded-[60px] overflow-hidden bg-[#141518]"
+          style={{ height: 'clamp(130px, 16vw, 230px)' }}
+        >
+          <ImageWithFallback
+            src={project.col1Images[0]}
+            alt={project.previewLabels[0]}
+            loading="lazy"
+            fallbackLabel={project.previewLabels[0]}
+            className="w-full h-full object-cover block"
+          />
+        </div>
+
+        <div
+          className="w-full rounded-[40px] sm:rounded-[50px] md:rounded-[60px] overflow-hidden bg-[#141518]"
+          style={{ height: 'clamp(160px, 22vw, 340px)' }}
+        >
+          <ImageWithFallback
+            src={project.col1Images[1]}
+            alt={project.previewLabels[1]}
+            loading="lazy"
+            fallbackLabel={project.previewLabels[1]}
+            className="w-full h-full object-cover block"
+          />
+        </div>
+      </div>
+
+      <div className="md:col-span-6">
+        <div className="w-full h-[220px] sm:h-[280px] md:h-full rounded-[40px] sm:rounded-[50px] md:rounded-[60px] overflow-hidden bg-[#141518]">
+          <ImageWithFallback
+            src={project.col2Image}
+            alt={project.previewLabels[2]}
+            loading="lazy"
+            fallbackLabel={project.previewLabels[2]}
+            className="w-full h-full object-cover block"
+          />
+        </div>
+      </div>
+    </div>
+  </motion.article>
+</div>
+);
+}
+interface ProjectsSectionProps {
+onSelectProject: (project: ProjectItem) => void;
+}
+export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
+const stackContainerRef = useRef<HTMLDivElement>(null);
+const { scrollYProgress } = useScroll({
+target: stackContainerRef,
+offset: ['start start', 'end end'],
+});
+return (
+<section
+id="projects"
+className="relative z-10 w-full bg-[#0C0C0C] rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] -mt-10 sm:-mt-12 md:-mt-14 px-5 sm:px-8 md:px-10 pt-20 sm:pt-24 md:pt-32 pb-24 sm:pb-32"
+>
+<div className="max-w-6xl mx-auto">
+<FadeIn delay={0} y={40}>
+<h2
+className="hero-heading font-black uppercase text-center leading-none tracking-tight mb-16 sm:mb-20 md:mb-24"
+style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}
+>
+Project
+</h2>
+</FadeIn>
+Code
+<div ref={stackContainerRef} className="relative w-full">
+      {PROJECTS_LIST.map((project, index) => (
+        <ProjectCard
+          key={project.id}
+          project={project}
+          index={index}
+          totalCards={PROJECTS_LIST.length}
+          progress={scrollYProgress}
+          onSelectProject={onSelectProject}
+        />
+      ))}
+    </div>
+  </div>
+</section>
+);
+}
+========
+import { useEffect, useState } from 'react';
+import { X } from 'lucide-react';
+import type { ProjectItem } from '../data/portfolioData';
+import { ContactButton } from './ContactButton';
+import { ImageWithFallback } from './ImageWithFallback';
+interface ProjectModalProps {
+project: ProjectItem | null;
+onClose: () => void;
+onBookSimilar: (projectTitle: string) => void;
+}
+export function ProjectModal({
+project,
+onClose,
+onBookSimilar,
+}: ProjectModalProps) {
+const [activeImageIdx, setActiveImageIdx] = useState(0);
+useEffect(() => {
+setActiveImageIdx(0);
+}, [project]);
+useEffect(() => {
+if (!project) return;
+const handleKeyDown = (e: KeyboardEvent) => {
+if (e.key === 'Escape') {
+onClose();
+}
+};
+window.addEventListener('keydown', handleKeyDown);
+return () => window.removeEventListener('keydown', handleKeyDown);
+}, [project, onClose]);
+if (!project) return null;
+const allImages = [project.col1Images[0], project.col1Images[1], project.col2Image];
+return (
+<div
+role="dialog"
+aria-modal="true"
+aria-labelledby="project-modal-title"
+className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-sm"
+onClick={(e) => {
+if (e.target === e.currentTarget) onClose();
+}}
+>
+<div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[32px] border-2 border-[#D7E2EA]/40 bg-[#0C0C0C] text-[#D7E2EA] p-5 sm:p-8 shadow-2xl">
+<div className="flex items-start justify-between gap-4 mb-6">
+<div className="flex items-baseline gap-4 min-w-0">
+<span className="text-3xl sm:text-5xl font-black tabular-nums text-[#D7E2EA]">
+{project.number}
+</span>
+<div className="min-w-0">
+<div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#D7E2EA]/60">
+<span>{project.category}</span>
+</div>
+<h3
+id="project-modal-title"
+className="text-2xl sm:text-4xl font-bold uppercase tracking-tight text-[#D7E2EA]"
+>
+{project.title}
+</h3>
+</div>
+</div>
+Code
+<button
+        type="button"
+        onClick={onClose}
+        aria-label="Close project preview"
+        className="w-10 h-10 shrink-0 rounded-full border border-[#D7E2EA]/30 flex items-center justify-center text-[#D7E2EA] hover:bg-[#D7E2EA]/10 transition-colors cursor-pointer"
+      >
+        <X className="w-5 h-5" />
+      </button>
+    </div>
+
+    <div className="w-full h-[260px] sm:h-[380px] rounded-[28px] overflow-hidden bg-[#141518] mb-4">
+      <ImageWithFallback
+        src={allImages[activeImageIdx]}
+        alt={project.previewLabels[activeImageIdx]}
+        fallbackLabel={project.previewLabels[activeImageIdx]}
+        className="w-full h-full object-cover block"
+      />
+    </div>
+
+    <div className="grid grid-cols-3 gap-3 mb-6">
+      {allImages.map((imgUrl, idx) => (
+        <button
+          key={imgUrl}
+          type="button"
+          onClick={() => setActiveImageIdx(idx)}
+          className={`h-20 sm:h-24 rounded-2xl overflow-hidden border-2 transition-opacity cursor-pointer ${
+            activeImageIdx === idx
+              ? 'border-[#D7E2EA] opacity-100'
+              : 'border-transparent opacity-55 hover:opacity-85'
+          }`}
+        >
+          <ImageWithFallback
+            src={imgUrl}
+            alt={project.previewLabels[idx]}
+            fallbackLabel={project.previewLabels[idx]}
+            className="w-full h-full object-cover block"
+          />
+        </button>
+      ))}
+    </div>
+
+    <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div className="space-y-3 max-w-xl">
+        <p className="text-sm sm:text-base font-light leading-relaxed text-[#D7E2EA]/80">
+          {project.summary}
+        </p>
+        <div className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-wider text-[#D7E2EA]/60">
+          {project.deliverables.map((item, idx) => (
+            <span key={item} className="inline-flex items-center gap-2">
+              <span>{item}</span>
+              {idx < project.deliverables.length - 1 && (
+                <span aria-hidden="true">&middot;</span>
+              )}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-3 shrink-0">
+        <ContactButton
+          label="Let's Connect"
+          onClick={() => onBookSimilar(project.title)}
+        />
+      </div>
+    </div>
+  </div>
+</div>
+);
+}
+=======
+import { useEffect, useState, type FormEvent } from 'react';
+import { Send, X } from 'lucide-react';
+import { BRAND_IDENTITY, SERVICES_LIST } from '../data/portfolioData';
+import { ContactButton } from './ContactButton';
+interface ContactModalProps {
+isOpen: boolean;
+initialService?: string;
+onClose: () => void;
+}
+export function ContactModal({
+isOpen,
+initialService = '',
+onClose,
+}: ContactModalProps) {
+const [name, setName] = useState('');
+const [email, setEmail] = useState('');
+const [service, setService] = useState(initialService || SERVICES_LIST[0].name);
+const [message, setMessage] = useState('');
+const [submitted, setSubmitted] = useState(false);
+useEffect(() => {
+if (initialService) {
+setService(initialService);
+}
+}, [initialService]);
+useEffect(() => {
+if (!isOpen) return;
+Code
+const handleKeyDown = (e: KeyboardEvent) => {
+  if (e.key === 'Escape') {
+    onClose();
+  }
+};
+window.addEventListener('keydown', handleKeyDown);
+return () => window.removeEventListener('keydown', handleKeyDown);
+}, [isOpen, onClose]);
+if (!isOpen) return null;
+const handleSubmit = (e: FormEvent) => {
+e.preventDefault();
+if (!name.trim() || !email.trim() || !message.trim()) return;
+setSubmitted(true);
+};
+const handleResetAndClose = () => {
+setSubmitted(false);
+setName('');
+setEmail('');
+setMessage('');
+onClose();
+};
+return (
+<div
+role="dialog"
+aria-modal="true"
+aria-labelledby="contact-modal-title"
+className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm"
+onClick={(e) => {
+if (e.target === e.currentTarget) handleResetAndClose();
+}}
+>
+<div className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-[32px] border-2 border-[#D7E2EA]/30 bg-[#0C0C0C] text-[#D7E2EA] p-6 sm:p-8 shadow-2xl">
+<div className="flex items-start justify-between gap-4 mb-4">
+<div>
+<p className="text-xs uppercase tracking-widest text-[#D7E2EA]/60 mb-1">
+{BRAND_IDENTITY.location}
+</p>
+<h3
+id="contact-modal-title"
+className="hero-heading text-2xl sm:text-3xl font-black uppercase tracking-tight leading-tight"
+>
+Let’s Connect & Grow Together
+</h3>
+</div>
+Code
+<button
+        type="button"
+        onClick={handleResetAndClose}
+        aria-label="Close contact dialog"
+        className="w-10 h-10 shrink-0 rounded-full border border-[#D7E2EA]/30 flex items-center justify-center text-[#D7E2EA] hover:bg-[#D7E2EA]/10 transition-colors cursor-pointer"
+      >
+        <X className="w-5 h-5" />
+      </button>
+    </div>
+
+    <div className="text-xs sm:text-sm font-light text-[#D7E2EA]/75 leading-relaxed space-y-2 mb-5">
+      <p>
+        Have a question, a business idea, or an interest in personal growth and digital
+        opportunities?
+      </p>
+      <p>
+        I&rsquo;m always open to meaningful conversations, new connections, and opportunities to
+        learn and grow together.
+      </p>
+      <p>Feel free to reach out. Let&rsquo;s connect!</p>
+    </div>
+
+    <div className="py-3 px-4 mb-6 rounded-2xl border border-[#D7E2EA]/15 bg-[#141518] grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#D7E2EA]/80">
+      {BRAND_IDENTITY.socials.map((item) => (
+        <div key={item.platform}>
+          <span className="text-[#D7E2EA]/50 uppercase tracking-wider">{item.platform}: </span>
+          <span>{item.value}</span>
+        </div>
+      ))}
+    </div>
+
+    {submitted ? (
+      <div className="py-10 text-center flex flex-col items-center gap-4">
+        <div className="w-12 h-12 rounded-full border-2 border-[#D7E2EA] flex items-center justify-center">
+          <Send className="w-5 h-5 text-[#D7E2EA]" />
+        </div>
+        <h4 className="text-2xl font-bold uppercase tracking-tight text-[#D7E2EA]">
+          Message Received
+        </h4>
+        <p className="text-sm text-[#D7E2EA]/70 max-w-sm leading-relaxed">
+          Thanks, {name}. Your message regarding{' '}
+          <span className="text-[#D7E2EA]">{service}</span> has been noted. Pravjot Singh Deol
+          appreciates connecting with you!
+        </p>
+        <button
+          type="button"
+          onClick={handleResetAndClose}
+          className="mt-2 rounded-full border-2 border-[#D7E2EA] px-8 py-2.5 text-xs uppercase tracking-widest text-[#D7E2EA] hover:bg-[#D7E2EA]/10 transition-colors cursor-pointer"
+        >
+          Done
+        </button>
+      </div>
+    ) : (
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label className="flex flex-col gap-1.5 text-xs uppercase tracking-wider text-[#D7E2EA]/70">
+            Your Name
+            <input
+              type="text"
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Your full name"
+              className="rounded-xl border border-[#D7E2EA]/25 bg-[#141518] px-4 py-3 text-sm text-[#D7E2EA] placeholder:text-[#D7E2EA]/35 focus:outline-none focus:border-[#D7E2EA]"
+            />
+          </label>
+
+          <label className="flex flex-col gap-1.5 text-xs uppercase tracking-wider text-[#D7E2EA]/70">
+            Email Address
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+              className="rounded-xl border border-[#D7E2EA]/25 bg-[#141518] px-4 py-3 text-sm text-[#D7E2EA] placeholder:text-[#D7E2EA]/35 focus:outline-none focus:border-[#D7E2EA]"
+            />
+          </label>
+        </div>
+
+        <label className="flex flex-col gap-1.5 text-xs uppercase tracking-wider text-[#D7E2EA]/70">
+          Topic of Interest
+          <select
+            value={service}
+            onChange={(e) => setService(e.target.value)}
+            className="rounded-xl border border-[#D7E2EA]/25 bg-[#141518] px-4 py-3 text-sm text-[#D7E2EA] focus:outline-none focus:border-[#D7E2EA]"
+          >
+            {SERVICES_LIST.map((item) => (
+              <option key={item.number} value={item.name} className="bg-[#0C0C0C]">
+                {item.number} - {item.name}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label className="flex flex-col gap-1.5 text-xs uppercase tracking-wider text-[#D7E2EA]/70">
+          Message
+          <textarea
+            required
+            rows={4}
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            placeholder="Share your question, business idea, or interest in personal growth and digital opportunities..."
+            className="rounded-xl border border-[#D7E2EA]/25 bg-[#141518] px-4 py-3 text-sm text-[#D7E2EA] placeholder:text-[#D7E2EA]/35 focus:outline-none focus:border-[#D7E2EA] resize-none"
+          />
+        </label>
+
+        <div className="pt-2 flex justify-end">
+          <ContactButton type="submit" label="Send Message" />
+        </div>
+      </form>
+    )}
+  </div>
+</div>
+);
+}
+====
+ye code deya hai ise deploy kar do
